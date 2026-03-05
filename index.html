@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Food Run Game</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+background:#111;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0.35;
+}
+
+#food{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:50px;
+background:white;
+color:black;
+padding:20px 40px;
+border-radius:20px;
+}
+
+.zone{
+position:absolute;
+width:200px;
+height:200px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:bold;
+}
+
+.green{
+background:#2ecc71;
+left:10%;
+top:40%;
+}
+
+.yellow{
+background:#f1c40f;
+left:40%;
+bottom:5%;
+}
+
+.red{
+background:#e74c3c;
+right:10%;
+top:40%;
+}
+
+#score{
+position:absolute;
+top:20px;
+right:20px;
+font-size:30px;
+}
+
+#timer{
+position:absolute;
+top:20px;
+left:20px;
+font-size:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<video id="camera" autoplay></video>
+
+<div id="timer">60</div>
+<div id="score">0</div>
+
+<div id="food">ต้มจืด</div>
+
+<div class="zone green">เขียว</div>
+<div class="zone yellow">เหลือง</div>
+<div class="zone red">แดง</div>
+
+<audio id="correct">
+<source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg">
+</audio>
+
+<script>
+
+const foods = [
+
+{name:"ต้มจืด",type:"green"},
+{name:"แกงจืด",type:"green"},
+{name:"ผัดผัก",type:"green"},
+{name:"ส้มตำ",type:"green"},
+{name:"ผลไม้",type:"green"},
+
+{name:"ไข่เจียว",type:"yellow"},
+{name:"ข้าวผัด",type:"yellow"},
+{name:"ผัดไทย",type:"yellow"},
+{name:"ก๋วยเตี๋ยว",type:"yellow"},
+{name:"ข้าวมันไก่",type:"yellow"},
+
+{name:"ไก่ทอด",type:"red"},
+{name:"เฟรนช์ฟราย",type:"red"},
+{name:"เบอร์เกอร์",type:"red"},
+{name:"ขนมเค้ก",type:"red"},
+{name:"น้ำอัดลม",type:"red"}
+
+]
+
+let score=0
+let time=60
+
+let current
+
+function nextFood(){
+
+current=foods[Math.floor(Math.random()*foods.length)]
+
+document.getElementById("food").innerText=current.name
+
+}
+
+function answer(type){
+
+if(type==current.type){
+
+score++
+
+document.getElementById("correct").play()
+
+}
+
+document.getElementById("score").innerText=score
+
+nextFood()
+
+}
+
+document.querySelector(".green").onclick=()=>answer("green")
+document.querySelector(".yellow").onclick=()=>answer("yellow")
+document.querySelector(".red").onclick=()=>answer("red")
+
+setInterval(()=>{
+
+time--
+
+document.getElementById("timer").innerText=time
+
+if(time<=0){
+
+alert("หมดเวลา! คะแนน: "+score)
+location.reload()
+
+}
+
+},1000)
+
+nextFood()
+
+// เปิดกล้อง
+
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+document.getElementById("camera").srcObject=stream
+})
+
+</script>
+
+</body>
+</html>
